@@ -25,7 +25,14 @@ Este laboratório tem como objetivo compreender na prática o funcionamento inte
 
 ---
 
-## 🧪 Cenários Testados (`curl`)
+## 🛠️ Como Executar e Testar Localmente
+
+1. **Inicie o servidor embutido do PHP** apontando para o `index.php` como roteador (dentro desta pasta):
+   ```bash
+   php -S localhost:8000 index.php
+   ```
+
+2. ## 🧪 Cenários Testados (`curl`)
 
 ```bash
 # 1. Listar todos os cursos (Esperado: 200 OK)
@@ -40,23 +47,6 @@ curl.exe -i http://localhost:8000/cursos/99
 # 4. Buscar com ID inválido (Esperado: 400 Bad Request)
 curl.exe -i http://localhost:8000/cursos/abc
 ```
----
-
-## 🛠️ Como Executar e Testar Localmente
-
-1. **Inicie o servidor embutido do PHP** apontando para o `index.php` como roteador (dentro desta pasta):
-   ```bash
-   php -S localhost:8000 index.php
-   ```
-
-2. **Em outro terminal, dispare requisições usando `curl`:**
-   ```bash
-   # Listar cursos (200 OK)
-   curl.exe -i http://localhost:8000/cursos
-
-   # Testar rota inexistente (404 Not Found)
-   curl.exe -i http://localhost:8000/rota-invalida
-   ```
 
 ---
 
