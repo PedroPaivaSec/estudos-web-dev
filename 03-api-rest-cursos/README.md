@@ -25,6 +25,23 @@ Este laboratório tem como objetivo compreender na prática o funcionamento inte
 
 ---
 
+## 🧪 Cenários Testados (`curl`)
+
+```bash
+# 1. Listar todos os cursos (Esperado: 200 OK)
+curl.exe -i http://localhost:8000/cursos
+
+# 2. Buscar curso existente (Esperado: 200 OK)
+curl.exe -i http://localhost:8000/cursos/2
+
+# 3. Buscar curso inexistente (Esperado: 404 Not Found)
+curl.exe -i http://localhost:8000/cursos/99
+
+# 4. Buscar com ID inválido (Esperado: 400 Bad Request)
+curl.exe -i http://localhost:8000/cursos/abc
+```
+---
+
 ## 🛠️ Como Executar e Testar Localmente
 
 1. **Inicie o servidor embutido do PHP** apontando para o `index.php` como roteador (dentro desta pasta):
