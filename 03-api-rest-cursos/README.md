@@ -16,7 +16,7 @@ Este laboratório tem como objetivo compreender na prática o funcionamento inte
 ## 📋 Roteiro de Evolução (Endpoints)
 
 - [x] `GET /cursos` — Lista todos os cursos cadastrados (`200 OK`).
-- [ ] `GET /cursos/{id}` — Busca um curso específico validando ID numérico (`200 OK` / `404 Not Found`).
+- [x] `GET /cursos/{id}` — Busca um curso específico validando ID numérico (`200 OK` / `404 Not Found`).
 - [ ] `POST /cursos` — Cria um novo curso lendo JSON bruto e validando campos (`201 Created` + header `Location` / `422 Unprocessable Entity`).
 - [ ] `PATCH /cursos/{id}` — Atualiza parcialmente um curso aplicando *whitelist* contra *Mass Assignment* (`200 OK`).
 - [ ] `DELETE /cursos/{id}` — Remove um curso da base (`204 No Content`).
