@@ -23,8 +23,8 @@ if ($metodo === 'GET' && count($caminhoDiv) === 2 && $caminhoDiv[0] === 'cursos'
         echo json_encode(['erro' => 'ID inválido']);
         exit;
     }
-    foreach($cursos as $curso){
-        if($curso['id'] === $id){
+    foreach ($cursos as $curso) {
+        if ($curso['id'] === $id) {
             http_response_code(200);
             echo json_encode($curso);
             exit;
@@ -32,10 +32,11 @@ if ($metodo === 'GET' && count($caminhoDiv) === 2 && $caminhoDiv[0] === 'cursos'
     }
 }
 
-if ($metodo === 'POST' && $caminho === '/cursos'){
+
+if ($metodo === 'POST' && $caminho === '/cursos') {
     $json = file_get_contents('php://input');
     $content = json_decode($json, true);
-    if(!is_array($content) || empty(trim($content['titulo'] ?? ''))){
+    if (!is_array($content) || empty(trim($content['titulo'] ?? ''))) {
         http_response_code(422);
         echo json_encode(['erro' => 'O campo titulo e obrigatorio']);
         exit;
@@ -45,6 +46,31 @@ if ($metodo === 'POST' && $caminho === '/cursos'){
     header("Location: /cursos/" . $newcurso['id']);
     echo json_encode($newcurso);
     exit;
+}
+
+if ($metodo === 'PATCH' && count($caminhoDiv) === 2 && $caminhoDiv[0] === 'cursos') {
+    $id = filter_var($caminhoDiv[1], FILTER_VALIDATE_INT);
+    if ($id === false) {
+        http_response_code(400);
+        echo json_encode(['erro' => 'ID inválido']);
+        exit;
+    }
+    foreach ($cursos as $curso) {
+        if ($curso['id'] === $id) {
+            if (array_key_exists('titulo', $curso)) {
+                $json = file_get_contents('php://input');
+                $content = json_decode($json, true);
+                if (!is_array($content) || empty(trim($content['titulo'] ?? ''))) {
+                    http_response_code(422);
+                    echo json_encode(['erro' => 'O campo titulo e obrigatorio']);
+                    exit;
+                }
+                $curso['titulo'] = $content['titulo'];
+                echo json_encode($curso);
+                exit;
+            }
+        }
+    }
 }
 
 http_response_code(404);
