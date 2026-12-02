@@ -2,7 +2,6 @@
 
 header('Content-Type: application/json');
 
-
 $cursos = [
     ['id' => 1, 'titulo' => 'Curso bolado do dia'],
     ['id' => 2, 'titulo' => 'Curso de vender curso'],
@@ -16,7 +15,8 @@ if ($metodo === 'GET' && $caminho === '/cursos') {
     echo json_encode($cursos);
     exit;
 }
-if (count($caminhoDiv) === 2 && $metodo === 'GET' && $caminhoDiv[0] === 'cursos') {
+
+if ($metodo === 'GET' && count($caminhoDiv) === 2 && $caminhoDiv[0] === 'cursos') {
     $id = filter_var($caminhoDiv[1], FILTER_VALIDATE_INT);
     if ($id === false) {
         http_response_code(400);
@@ -30,6 +30,21 @@ if (count($caminhoDiv) === 2 && $metodo === 'GET' && $caminhoDiv[0] === 'cursos'
             exit;
         }
     }
+}
+
+if ($metodo === 'POST' && $caminho === '/cursos'){
+    $json = file_get_contents('php://input');
+    $content = json_decode($json, true);
+    if(!is_array($content) || empty(trim($content['titulo'] ?? ''))){
+        http_response_code(422);
+        echo json_encode(['erro' => 'O campo titulo e obrigatorio']);
+        exit;
+    }
+    $newcurso = ['id' => 3, 'titulo' => trim($content['titulo'])];
+    http_response_code(201);
+    header("Location: /cursos/" . $newcurso['id']);
+    echo json_encode($newcurso);
+    exit;
 }
 
 http_response_code(404);
